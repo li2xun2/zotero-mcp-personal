@@ -62,6 +62,17 @@ python .\scripts\check_zotero_mcp.py --library-id 1
 
 按能力而不是按客户端分类，详见 [`docs/mcp-categories.md`](docs/mcp-categories.md)。当前包含 Zotero、文献发现、PDF 解析、写作/引用和客户端配置适配。
 
+## 全文优先
+
+分类完成不等于全文齐全。整理后要逐篇检查 PDF，而不是只看题录：
+
+- 用 `library_search` 的 `hasPdf:false` 审计目标集合；
+- 用 Zotero Find Available PDF、Unpaywall、OpenAlex、arXiv、作者主页、机构库、会议官网和学校图书馆查找合法全文；
+- 找到后挂到原条目，不重复创建文献；
+- 在写作前把全文覆盖率补齐。
+
+流程见 [`docs/fulltext-acquisition.md`](docs/fulltext-acquisition.md)，Agent 规则见 [`skills/full-text-acquisition.md`](skills/full-text-acquisition.md)。
+
 ## 推荐的 MCP 模式
 
 - 日常阅读：`core,literature`（只读）；

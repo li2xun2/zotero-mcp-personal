@@ -1,6 +1,6 @@
 param(
     [string]$ZoteroDataDir = (Join-Path $env:USERPROFILE 'Zotero'),
-    [string[]]$SkillName = @('personal-library-ai-workflow.md', 'paper-writing-workflow.md')
+    [string[]]$SkillName = @('personal-library-ai-workflow.md', 'paper-writing-workflow.md', 'full-text-acquisition.md')
 )
 
 $ErrorActionPreference = 'Stop'
