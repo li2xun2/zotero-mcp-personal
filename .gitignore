@@ -1,0 +1,16 @@
+# Local credentials and Zotero state
+.env
+*.token
+*.log
+prefs.js
+extensions.json
+zotero.sqlite
+zotero.sqlite-*
+*.xpi
+*.pdf
+
+# Local tooling
+node_modules/
+__pycache__/
+*.pyc
+.vscode/

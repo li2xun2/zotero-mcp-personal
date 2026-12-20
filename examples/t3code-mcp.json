@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zotero": {
+      "url": "http://127.0.0.1:52777/llm-for-zotero/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ZOTERO_MCP_TOKEN}"
+      }
+    }
+  }
+}
