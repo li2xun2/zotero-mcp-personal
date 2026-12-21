@@ -12,7 +12,9 @@
 
 ## DSH
 
-`dsh-zotero-mcp.yaml` 是 MCP client 配置片段，使用 `@deepseek-ai/dsh-mcp-client` 的 streamable-http transport。
+`dsh-zotero-mcp.yaml` 是一个 **DSH 配置型 bundle 的 `cordis.patch.yml`**，不是 profile 的直接覆盖文件。把它放进带 `package.json` 和 `dsh.bundle.patch` 的 bundle，然后用 DSH 的 **Plugins → Add plugin / `plugin_manager install_bundle`** 安装。
+
+token 不写进这个 YAML，而是存进 DSH 本地凭据库的 `ZOTERO_MCP_TOKEN`，配置里用 `${credential:ZOTERO_MCP_TOKEN}` 引用。安装后新开 DSH session；工具会以 `mcp__zotero__*` 出现。
 
 ## Codex
 

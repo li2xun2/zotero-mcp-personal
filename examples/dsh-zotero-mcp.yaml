@@ -1,8 +1,14 @@
-- id: panel-mcp-zotero
-  name: "@deepseek-ai/dsh-mcp-client"
-  config:
-    serverName: zotero
-    transport: streamable-http
-    url: http://127.0.0.1:52777/llm-for-zotero/mcp
-    headers:
-      Authorization: Bearer <ZOTERO_MCP_TOKEN>
+# DSH config-only bundle patch.
+# Put this file in a bundle as cordis.patch.yml and install the bundle.
+# The token lives in the DSH local credential store, not in this file.
+- insert:
+    - id: mcp-zotero
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: zotero
+        transport: streamable-http
+        url: http://127.0.0.1:52777/llm-for-zotero/mcp
+        headers:
+          Authorization: "Bearer ${credential:ZOTERO_MCP_TOKEN}"
+        expandTemplates: true
+        failOnStartupError: false

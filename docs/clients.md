@@ -42,7 +42,9 @@ T3 Code 后台服务运行在哪个环境，就读取哪个环境的变量。保
 
 ## DSH
 
-使用 [`examples/dsh-zotero-mcp.yaml`](../examples/dsh-zotero-mcp.yaml) 的 `@deepseek-ai/dsh-mcp-client` 片段。token 用 `<ZOTERO_MCP_TOKEN>` 占位，本地再替换。
+使用 [`examples/dsh-zotero-mcp.yaml`](../examples/dsh-zotero-mcp.yaml) 作为配置型 bundle 的 `cordis.patch.yml`。不要手动改 profile 的 `package.json` 或顶层配置，直接用 DSH 的 **Plugins → Add plugin** 或 `plugin_manager install_bundle` 安装 bundle。
+
+token 存进 DSH 本地凭据库的 `ZOTERO_MCP_TOKEN`，配置用 `${credential:ZOTERO_MCP_TOKEN}` 引用，并设置 `expandTemplates: true`。安装后**新开 DSH session**；如果 Zotero 当时没启动，`failOnStartupError: false` 会允许 DSH 启动并在 Zotero 启动后重连。
 
 ## Codex
 
